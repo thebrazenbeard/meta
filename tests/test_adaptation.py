@@ -33,6 +33,8 @@ class AdaptiveMethodTests(unittest.TestCase):
             c.propose(str(i), i)
             c.observe(str(i), i % 2)
         from meta.core import METHODS
+import utils.transport
+import utils.session
         self.assertEqual(set(c.methods), set(METHODS))
         self.assertEqual(c.count, 16)
 
