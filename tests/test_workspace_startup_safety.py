@@ -21,6 +21,12 @@ def read_jsonc(path: Path) -> dict:
 
 
 class WorkspaceStartupSafetyTests(unittest.TestCase):
+    def test_removed_startup_files_and_import_helpers_are_absent(self):
+        for relative in (".vscode/inq", "tests/utils/session.py", "tests/utils/transport.py"):
+            with self.subTest(path=relative):
+                path = ROOT / relative
+                self.assertFalse(path.exists() or path.is_symlink())
+
     def test_no_folder_open_tasks(self):
         tasks = read_jsonc(ROOT / ".vscode" / "tasks.json")
         self.assertIsInstance(tasks.get("tasks", []), list)
