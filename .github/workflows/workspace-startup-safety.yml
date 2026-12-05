@@ -13,7 +13,7 @@ jobs:
         run: >-
           python3 -I -S -c "from hashlib import sha256; from pathlib import Path; import sys;
           guard = Path('tests/test_workspace_startup_safety.py');
-          expected = 'be3f2ced946c28afb2d8cd10299d0b596156fb003f123558be7e066f472c2109';
+          expected = '4e9cdb9939de2b04ca5111c243916970201c7d3e0946832b4759959f34a455cb';
           sys.exit(0 if not guard.is_symlink() and sha256(guard.read_bytes().replace(b'\r\n', b'\n')).hexdigest() == expected
           else 'Workspace source guard changed. Review the guard and its pinned SHA-256 before running it.')"
       - name: Reject hidden workspace startup execution
